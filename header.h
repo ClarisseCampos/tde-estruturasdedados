@@ -2,10 +2,17 @@
 #define HEADER_H     
 
 
-typedef struct node {
-    char name[50];
+typedef struct node_arvore {
+    char nome[50];
     struct node *left, *right;
-} NODE;
+} NODE_ARVORE;
+
+typedef struct node_lista{
+    char nome[50];
+    struct node_lista *next;
+    NODE_ARVORE * root;
+} NODE_LISTA;
+
 
 
 #endif
