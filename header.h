@@ -1,18 +1,19 @@
 #ifndef HEADER_H    
 #define HEADER_H     
 
-
-typedef struct node_arvore {
+typedef struct atleta{
     char nome[50];
-    struct node *left, *right;
-} NODE_ARVORE;
+    struct atleta *left, *right;
+} ATLETA;
 
-typedef struct node_lista{
+typedef struct esporte{
     char nome[50];
-    struct node_lista *next;
-    NODE_ARVORE * root;
-} NODE_LISTA;
+    struct esporte *next;
+    ATLETA * root;
+} ESPORTE;
 
+ESPORTE * insereEsporte(ESPORTE * head, char nome[]);
+void exibeEsportes(ESPORTE * head);
 
 
 #endif
