@@ -1,8 +1,28 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-
 #include "header.h"
+
+void escreveAtletas(ATLETA *root){
+    if(!root){
+        return;
+    }
+    escreveAtletas(root->left);
+    printf(" %s,", root->nome);
+    escreveAtletas(root->right);
+}
+
+void escreve(ESPORTE * head){
+    ESPORTE * current = head;
+
+    while(current){
+        printf("\n%s:", current->nome);
+        escreveAtletas(current->root);
+        current= current->next;
+    }
+    printf("\n");
+}
+
 
 ESPORTE *  insereEsporte(ESPORTE * head, char nome[]){
     ESPORTE * new = malloc(sizeof(ESPORTE));
@@ -10,7 +30,7 @@ ESPORTE *  insereEsporte(ESPORTE * head, char nome[]){
     new->root = NULL;
     new->next = NULL;
 
-    if(head == NULL || strcmp(new->nome, head->nome) < 0){
+    if(!head || strcmp(new->nome, head->nome) < 0){
         new->next = head;
         head = new;
         return new;
@@ -26,12 +46,54 @@ ESPORTE *  insereEsporte(ESPORTE * head, char nome[]){
     return head;
 }
 
-void exibeEsportes(ESPORTE * head){
-    ESPORTE * current = head;
 
-    while(current){
-        printf(" %s", current->nome);
-        current= current->next;
+ATLETA * insereAtleta(ESPORTE *head, char nome_esporte[], char nome_atleta[]){
+    ESPORTE *current = head;
+
+    while(current && strcmp(nome_esporte, current->nome)){
+        current = current->next;
     }
-}
 
+    if(!current){
+        return NULL;
+    }
+
+    ATLETA *new = malloc(sizeof(ATLETA));
+    if(!new) return NULL;
+
+    strcpy(new->nome, nome_atleta);
+    new->left = NULL;
+    new->right = NULL;
+
+    // root do esporte
+    if(!current->root){
+        current->root = new;
+        return new;
+    }
+
+    ATLETA *aux = current->root, *parent = NULL;
+
+    while(aux){
+        parent = aux;
+
+        if(strcmp(nome_atleta, aux->nome) < 0){
+            aux = aux->left;
+        }
+        else if(strcmp(nome_atleta, aux->nome) > 0){
+            aux = aux->right;
+        }
+        else{
+            free(new);
+            return NULL; // atleta duplicado
+        }
+    }
+
+    if(strcmp(nome_atleta, parent->nome) < 0){
+        parent->left = new;
+    }
+    else{
+        parent->right = new;
+    }
+
+    return new;
+}

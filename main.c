@@ -6,16 +6,26 @@
 */
 
 int main(){
-    ESPORTE * head = NULL;
+    ESPORTE * esporte = NULL;
+    ATLETA * atleta = NULL;
 
-   head = insereEsporte(head,"iatismo");
-   head = insereEsporte(head,"basquete");
-   head = insereEsporte(head,"atletismo");
-   head = insereEsporte(head,"ginastica");
-   head = insereEsporte(head,"voleibol");
+   esporte = insereEsporte(esporte,"iatismo");
+   esporte = insereEsporte(esporte,"basquete");
+   esporte = insereEsporte(esporte,"atletismo");
+   esporte = insereEsporte(esporte,"ginastica");
+   esporte = insereEsporte(esporte,"voleibol");
 
-    exibeEsportes(head);
-    printf("\n");
+
+    atleta = insereAtleta(esporte, "atletismo", "carla");
+    atleta = insereAtleta(esporte, "ginastica", "daiane");
+    atleta = insereAtleta(esporte, "ginastica", "juliana");
+    atleta = insereAtleta(esporte, "basquete", "luis");
+    atleta = insereAtleta(esporte, "ginastica", "carlos");
+    atleta = insereAtleta(esporte, "atletismo", "joao");
+    atleta = insereAtleta(esporte, "ginastica", "bruno");
+    atleta = insereAtleta(esporte, "atletismo", "marcos");
+
+    escreve(esporte);
 
     return 0;
 }
