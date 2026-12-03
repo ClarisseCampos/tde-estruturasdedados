@@ -39,5 +39,13 @@ int main(){
     consultaEsporte(esporte, "natacao");
     printf("Total de atletas: %d\n", totalAtletas(esporte));
 
+    printf("\n--- Remocoes de esporte ---\n");
+    esporte = removeEsporte(esporte, "ginastica");  
+    esporte = removeEsporte(esporte, "atletismo");   
+    esporte = removeEsporte(esporte, "voleibol");    
+    esporte = removeEsporte(esporte, "natacao");     
+    escreve(esporte);
+    printf("Total de atletas: %d\n", totalAtletas(esporte));
+
     return 0;
 }

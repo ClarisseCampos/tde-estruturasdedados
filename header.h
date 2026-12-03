@@ -32,4 +32,8 @@ int contaAtletas(ATLETA * root);
 void consultaEsporte(ESPORTE * head, char nome[]); //qtd de atletas em um esporte
 int totalAtletas(ESPORTE * head); //total de atletas em todos os esportes
 
+void liberaArvore(ATLETA * root); //libera nodos ABP
+ESPORTE * removeEsporte(ESPORTE * head, char nome[]); //remove o esporte e todos os seus atletas
+
+
 #endif

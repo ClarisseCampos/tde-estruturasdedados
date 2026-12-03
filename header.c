@@ -221,3 +221,45 @@ int totalAtletas(ESPORTE * head){
 
     return total;
 }
+
+void liberaArvore(ATLETA * root){
+    if(!root){
+        return;
+    }
+    liberaArvore(root->left);
+    liberaArvore(root->right);
+    free(root);
+}
+
+ESPORTE * removeEsporte(ESPORTE * head, char nome[]){
+    if(!head){
+        printf("Esporte '%s' nao existe.\n", nome);
+        return NULL;
+    }
+
+    //o esporte e o primeiro da lista
+    if(strcmp(head->nome, nome) == 0){
+        ESPORTE * novaCabeca = head->next;
+        liberaArvore(head->root);
+        free(head);
+        return novaCabeca;
+    }
+
+    //meio ou fim
+    ESPORTE * current = head;
+    while(current->next && strcmp(current->next->nome, nome) != 0){
+        current = current->next;
+    }
+
+    if(!current->next){
+        printf("Esporte '%s' nao existe.\n", nome);
+        return head;
+    }
+
+    ESPORTE * remover = current->next;
+    current->next = remover->next;
+    liberaArvore(remover->root);
+    free(remover);
+
+    return head;
+}
