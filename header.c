@@ -25,6 +25,10 @@ void escreve(ESPORTE * head){
 
 
 ESPORTE *  insereEsporte(ESPORTE * head, char nome[]){
+    if(buscaEsporte(head, nome)){ // verifica se o esporte já existe e não insere
+        printf("Esporte '%s' ja existe.\n", nome);
+        return head;
+    }
     ESPORTE * new = malloc(sizeof(ESPORTE));
     strcpy(new->nome, nome);
     new->root = NULL;
@@ -96,4 +100,37 @@ ATLETA * insereAtleta(ESPORTE *head, char nome_esporte[], char nome_atleta[]){
     }
 
     return new;
+}
+
+ESPORTE * buscaEsporte(ESPORTE * head, char nome[]){
+    ESPORTE * current = head;
+
+    while(current){
+        if(strcmp(nome, current->nome) == 0){
+            return current;
+        }
+        current = current->next;
+    }
+    return NULL;
+}
+
+ATLETA * insereNaArvore(ATLETA * root, char nome[]){
+    if(!root){
+        ATLETA * new = malloc(sizeof(ATLETA));
+        strcpy(new->nome, nome);
+        new->left = NULL;
+        new->right = NULL;
+        return new;
+    }
+
+    if(strcmp(nome, root->nome) < 0){
+        root->left = insereNaArvore(root->left, nome);
+    }
+    else if(strcmp(nome, root->nome) > 0){
+        root->right = insereNaArvore(root->right, nome);
+    }
+    else{
+        printf("Atleta '%s' ja existe.\n", nome);
+    }
+    return root;
 }

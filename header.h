@@ -19,6 +19,8 @@ void escreve(ESPORTE * head);
 
 ESPORTE * insereEsporte(ESPORTE * head, char nome[]);
 ATLETA * insereAtleta(ESPORTE * head,char nome_esporte[], char nome_atleta[]);
+ESPORTE * buscaEsporte(ESPORTE * head, char nome[]);
+ATLETA * insereNaArvore(ATLETA * root, char nome[]);
 
 
 #endif

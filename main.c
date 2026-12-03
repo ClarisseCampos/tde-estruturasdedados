@@ -14,6 +14,7 @@ int main(){
    esporte = insereEsporte(esporte,"atletismo");
    esporte = insereEsporte(esporte,"ginastica");
    esporte = insereEsporte(esporte,"voleibol");
+   esporte = insereEsporte(esporte,"basquete");
 
 
     atleta = insereAtleta(esporte, "atletismo", "carla");
