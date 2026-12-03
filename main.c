@@ -34,5 +34,10 @@ int main(){
     exibeAtletasEsporte(esporte, "iatismo", 1);
     exibeAtletasEsporte(esporte, "natacao", 1);
 
+    consultaEsporte(esporte, "ginastica");
+    consultaEsporte(esporte, "iatismo");
+    consultaEsporte(esporte, "natacao");
+    printf("Total de atletas: %d\n", totalAtletas(esporte));
+
     return 0;
 }

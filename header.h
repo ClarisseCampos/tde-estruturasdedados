@@ -28,4 +28,8 @@ void escrevePrefixado(ATLETA *root);
 void exibeAtletasEsporte(ESPORTE * head, char nome[], int ordem); //oderm: 1 = A-Z,  2 = Z-A.
 void percursoPrefixado(ESPORTE * head, char nome[]); //exibe prefixado
 
+int contaAtletas(ATLETA * root);
+void consultaEsporte(ESPORTE * head, char nome[]); //qtd de atletas em um esporte
+int totalAtletas(ESPORTE * head); //total de atletas em todos os esportes
+
 #endif

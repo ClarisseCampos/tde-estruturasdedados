@@ -191,3 +191,33 @@ void percursoPrefixado(ESPORTE * head, char nome[]){
     escrevePrefixado(esp->root);
     printf("\n");
 }
+
+int contaAtletas(ATLETA * root){
+    if(!root){
+        return 0;
+    }
+    return 1 + contaAtletas(root->left) + contaAtletas(root->right);
+}
+
+void consultaEsporte(ESPORTE * head, char nome[]){
+    ESPORTE * esp = buscaEsporte(head, nome);
+
+    if(!esp){
+        printf("Esporte '%s' nao existe.\n", nome);
+        return;
+    }
+
+    printf("%s: %d atleta(s)\n", nome, contaAtletas(esp->root));
+}
+
+int totalAtletas(ESPORTE * head){
+    ESPORTE * current = head;
+    int total = 0;
+
+    while(current){
+        total = total + contaAtletas(current->root);
+        current = current->next;
+    }
+
+    return total;
+}
