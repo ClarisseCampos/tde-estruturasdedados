@@ -134,3 +134,60 @@ ATLETA * insereNaArvore(ATLETA * root, char nome[]){
     }
     return root;
 }
+
+void escreveAtletasInverso(ATLETA *root){
+    if(!root){
+        return;
+    }
+    escreveAtletasInverso(root->right);
+    printf(" %s,", root->nome);
+    escreveAtletasInverso(root->left);
+}
+
+void escrevePrefixado(ATLETA *root){
+    if(!root){
+        return;
+    }
+    printf(" %s,", root->nome);
+    escrevePrefixado(root->left);
+    escrevePrefixado(root->right);
+}
+
+void exibeAtletasEsporte(ESPORTE * head, char nome[], int ordem){
+    ESPORTE * esp = buscaEsporte(head, nome);
+
+    if(!esp){
+        printf("Esporte '%s' nao existe.\n", nome);
+        return;
+    }
+    if(!esp->root){
+        printf("%s: sem atletas.\n", nome);
+        return;
+    }
+
+    printf("%s:", nome);
+    if(ordem == 1){
+        escreveAtletas(esp->root);
+    }
+    else{
+        escreveAtletasInverso(esp->root);
+    }
+    printf("\n");
+}
+
+void percursoPrefixado(ESPORTE * head, char nome[]){
+    ESPORTE * esp = buscaEsporte(head, nome);
+
+    if(!esp){
+        printf("Esporte '%s' nao existe.\n", nome);
+        return;
+    }
+    if(!esp->root){
+        printf("%s: sem atletas.\n", nome);
+        return;
+    }
+
+    printf("%s:", nome);
+    escrevePrefixado(esp->root);
+    printf("\n");
+}

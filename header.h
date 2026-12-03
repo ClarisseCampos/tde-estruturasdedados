@@ -22,5 +22,10 @@ ATLETA * insereAtleta(ESPORTE * head,char nome_esporte[], char nome_atleta[]);
 ESPORTE * buscaEsporte(ESPORTE * head, char nome[]);
 ATLETA * insereNaArvore(ATLETA * root, char nome[]);
 
+void escreveAtletasInverso(ATLETA *root);
+void escrevePrefixado(ATLETA *root);
+
+void exibeAtletasEsporte(ESPORTE * head, char nome[], int ordem); //oderm: 1 = A-Z,  2 = Z-A.
+void percursoPrefixado(ESPORTE * head, char nome[]); //exibe prefixado
 
 #endif

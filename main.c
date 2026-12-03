@@ -28,5 +28,11 @@ int main(){
 
     escreve(esporte);
 
+    exibeAtletasEsporte(esporte, "ginastica", 1);
+    exibeAtletasEsporte(esporte, "ginastica", 2);
+    percursoPrefixado(esporte, "ginastica");
+    exibeAtletasEsporte(esporte, "iatismo", 1);
+    exibeAtletasEsporte(esporte, "natacao", 1);
+
     return 0;
 }
