@@ -25,6 +25,10 @@ void escreve(ESPORTE * head){
 
 
 ESPORTE *  insereEsporte(ESPORTE * head, char nome[]){
+    if(buscaEsporte(head, nome)){ // verifica se o esporte já existe e não insere
+        printf("Esporte '%s' ja existe.\n", nome);
+        return head;
+    }
     ESPORTE * new = malloc(sizeof(ESPORTE));
     strcpy(new->nome, nome);
     new->root = NULL;
@@ -96,4 +100,124 @@ ATLETA * insereAtleta(ESPORTE *head, char nome_esporte[], char nome_atleta[]){
     }
 
     return new;
+}
+
+ESPORTE * buscaEsporte(ESPORTE * head, char nome[]){
+    ESPORTE * current = head;
+
+    while(current){
+        if(strcmp(nome, current->nome) == 0){
+            return current;
+        }
+        current = current->next;
+    }
+    return NULL;
+}
+
+ATLETA * insereNaArvore(ATLETA * root, char nome[]){
+    if(!root){
+        ATLETA * new = malloc(sizeof(ATLETA));
+        strcpy(new->nome, nome);
+        new->left = NULL;
+        new->right = NULL;
+        return new;
+    }
+
+    if(strcmp(nome, root->nome) < 0){
+        root->left = insereNaArvore(root->left, nome);
+    }
+    else if(strcmp(nome, root->nome) > 0){
+        root->right = insereNaArvore(root->right, nome);
+    }
+    else{
+        printf("Atleta '%s' ja existe.\n", nome);
+    }
+    return root;
+}
+
+void escreveAtletasInverso(ATLETA *root){
+    if(!root){
+        return;
+    }
+    escreveAtletasInverso(root->right);
+    printf(" %s,", root->nome);
+    escreveAtletasInverso(root->left);
+}
+
+void escrevePrefixado(ATLETA *root){
+    if(!root){
+        return;
+    }
+    printf(" %s,", root->nome);
+    escrevePrefixado(root->left);
+    escrevePrefixado(root->right);
+}
+
+void exibeAtletasEsporte(ESPORTE * head, char nome[], int ordem){
+    ESPORTE * esp = buscaEsporte(head, nome);
+
+    if(!esp){
+        printf("Esporte '%s' nao existe.\n", nome);
+        return;
+    }
+    if(!esp->root){
+        printf("%s: sem atletas.\n", nome);
+        return;
+    }
+
+    printf("%s:", nome);
+    if(ordem == 1){
+        escreveAtletas(esp->root);
+    }
+    else{
+        escreveAtletasInverso(esp->root);
+    }
+    printf("\n");
+}
+
+void percursoPrefixado(ESPORTE * head, char nome[]){
+    ESPORTE * esp = buscaEsporte(head, nome);
+
+    if(!esp){
+        printf("Esporte '%s' nao existe.\n", nome);
+        return;
+    }
+    if(!esp->root){
+        printf("%s: sem atletas.\n", nome);
+        return;
+    }
+
+    printf("%s:", nome);
+    escrevePrefixado(esp->root);
+    printf("\n");
+}
+
+int contaAtletas(ATLETA * root){
+    if(!root){
+        return 0;
+    }
+    return 1 + contaAtletas(root->left) + contaAtletas(root->right);
+}
+
+void consultaEsporte(ESPORTE * head, char nome[]){
+    ESPORTE * esp = buscaEsporte(head, nome);
+
+    if(!esp){
+        printf("Esporte '%s' nao existe.\n", nome);
+        return;
+    }
+
+    printf("%s: %d atleta(s)\n", nome, contaAtletas(esp->root));
+}
+
+int totalAtletas(ESPORTE * head){
+    ESPORTE * current = head;
+    int total = 0;
+
+    while(current){
+        total = total + contaAtletas(current->root);
+        current = current->next;
+    }
+
+    return total;
 }

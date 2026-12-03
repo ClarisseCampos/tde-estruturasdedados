@@ -14,6 +14,7 @@ int main(){
    esporte = insereEsporte(esporte,"atletismo");
    esporte = insereEsporte(esporte,"ginastica");
    esporte = insereEsporte(esporte,"voleibol");
+   esporte = insereEsporte(esporte,"basquete");
 
 
     atleta = insereAtleta(esporte, "atletismo", "carla");
@@ -26,6 +27,17 @@ int main(){
     atleta = insereAtleta(esporte, "atletismo", "marcos");
 
     escreve(esporte);
+
+    exibeAtletasEsporte(esporte, "ginastica", 1);
+    exibeAtletasEsporte(esporte, "ginastica", 2);
+    percursoPrefixado(esporte, "ginastica");
+    exibeAtletasEsporte(esporte, "iatismo", 1);
+    exibeAtletasEsporte(esporte, "natacao", 1);
+
+    consultaEsporte(esporte, "ginastica");
+    consultaEsporte(esporte, "iatismo");
+    consultaEsporte(esporte, "natacao");
+    printf("Total de atletas: %d\n", totalAtletas(esporte));
 
     return 0;
 }
