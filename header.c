@@ -263,3 +263,52 @@ ESPORTE * removeEsporte(ESPORTE * head, char nome[]){
 
     return head;
 }
+
+ATLETA * removeNaArvore(ATLETA * root, char nome[]){
+    if(!root){
+        printf("Atleta '%s' nao encontrado.\n", nome);
+        return NULL;
+    }
+
+    if(strcmp(nome, root->nome) < 0){
+        root->left = removeNaArvore(root->left, nome);
+    }
+    else if(strcmp(nome, root->nome) > 0){
+        root->right = removeNaArvore(root->right, nome);
+    }
+    else{
+        // sem filho na esquerda ou sem filho na direita
+        if(!root->left){
+            ATLETA * filho = root->right;
+            free(root);
+            return filho;
+        }
+        if(!root->right){
+            ATLETA * filho = root->left;
+            free(root);
+            return filho;
+        }
+
+        // dois filhos
+        ATLETA * sucessor = root->right;
+        while(sucessor->left){
+            sucessor = sucessor->left;
+        }
+
+        strcpy(root->nome, sucessor->nome);
+        root->right = removeNaArvore(root->right, sucessor->nome);
+    }
+
+    return root;
+}
+
+void removeAtleta(ESPORTE * head, char nome_esporte[], char nome_atleta[]){
+    ESPORTE * esp = buscaEsporte(head, nome_esporte);
+
+    if(!esp){
+        printf("Esporte '%s' nao existe.\n", nome_esporte);
+        return;
+    }
+
+    esp->root = removeNaArvore(esp->root, nome_atleta);
+}

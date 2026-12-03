@@ -35,5 +35,8 @@ int totalAtletas(ESPORTE * head); //total de atletas em todos os esportes
 void liberaArvore(ATLETA * root); //libera nodos ABP
 ESPORTE * removeEsporte(ESPORTE * head, char nome[]); //remove o esporte e todos os seus atletas
 
+ATLETA * removeNaArvore(ATLETA * root, char nome[]); //remove um nome em uma ABP
+void removeAtleta(ESPORTE * head, char nome_esporte[], char nome_atleta[]); //remove atleta de um esporte
+
 
 #endif

@@ -47,5 +47,28 @@ int main(){
     escreve(esporte);
     printf("Total de atletas: %d\n", totalAtletas(esporte));
 
+        printf("\n--- Remocoes de atleta ---\n");
+    esporte = insereEsporte(esporte, "natacao");
+    insereAtleta(esporte, "natacao", "joao");
+    insereAtleta(esporte, "natacao", "carla");
+    insereAtleta(esporte, "natacao", "marcos");
+    insereAtleta(esporte, "natacao", "bruno");
+    insereAtleta(esporte, "natacao", "daiane");
+    insereAtleta(esporte, "natacao", "luis");
+    insereAtleta(esporte, "natacao", "pedro");
+    percursoPrefixado(esporte, "natacao");
+
+    removeAtleta(esporte, "natacao", "bruno");    // caso 1: folha
+    percursoPrefixado(esporte, "natacao");
+
+    removeAtleta(esporte, "natacao", "carla");    // caso 2: um filho
+    percursoPrefixado(esporte, "natacao");
+
+    removeAtleta(esporte, "natacao", "joao");     // caso 3: dois filhos
+    percursoPrefixado(esporte, "natacao");
+
+    removeAtleta(esporte, "natacao", "zeca");     // nao existe
+    consultaEsporte(esporte, "natacao");
+
     return 0;
 }
