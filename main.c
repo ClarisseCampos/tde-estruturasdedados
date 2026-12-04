@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <string.h>
 #include "header.h"
 
 /*comando para executar:
@@ -6,69 +7,129 @@
 */
 
 int main(){
-    ESPORTE * esporte = NULL;
-    ATLETA * atleta = NULL;
+    
+    // INTERFACE FEITA COM AJUDA DO CHATGPT 
 
-   esporte = insereEsporte(esporte,"iatismo");
-   esporte = insereEsporte(esporte,"basquete");
-   esporte = insereEsporte(esporte,"atletismo");
-   esporte = insereEsporte(esporte,"ginastica");
-   esporte = insereEsporte(esporte,"voleibol");
-   esporte = insereEsporte(esporte,"basquete");
+    ESPORTE *esporte = NULL;
+    int opcao;
+    char nomeEsporte[100], nomeAtleta[100];
 
+    do{
+        printf("\n========== GERENCIAMENTO ESPORTIVO ==========\n");
+        printf("1 - Cadastrar esporte\n");
+        printf("2 - Cadastrar atleta\n");
+        printf("3 - Listar esportes e atletas\n");
+        printf("4 - Exibir atletas em ordem crescente\n");
+        printf("5 - Exibir atletas em ordem decrescente\n");
+        printf("6 - Exibir percurso prefixado\n");
+        printf("7 - Consultar esporte\n");
+        printf("8 - Consultar total de atletas\n");
+        printf("9 - Remover esporte\n");
+        printf("10 - Remover atleta\n");
+        printf("0 - Sair\n");
+        printf("============================================\n");
+        printf("Escolha uma opcao: ");
 
-    atleta = insereAtleta(esporte, "atletismo", "carla");
-    atleta = insereAtleta(esporte, "ginastica", "daiane");
-    atleta = insereAtleta(esporte, "ginastica", "juliana");
-    atleta = insereAtleta(esporte, "basquete", "luis");
-    atleta = insereAtleta(esporte, "ginastica", "carlos");
-    atleta = insereAtleta(esporte, "atletismo", "joao");
-    atleta = insereAtleta(esporte, "ginastica", "bruno");
-    atleta = insereAtleta(esporte, "atletismo", "marcos");
+        scanf("%d", &opcao);
+        getchar();
 
-    escreve(esporte);
+        switch(opcao){
 
-    exibeAtletasEsporte(esporte, "ginastica", 1);
-    exibeAtletasEsporte(esporte, "ginastica", 2);
-    percursoPrefixado(esporte, "ginastica");
-    exibeAtletasEsporte(esporte, "iatismo", 1);
-    exibeAtletasEsporte(esporte, "natacao", 1);
+            case 1:
+                printf("Nome do esporte: ");
+                fgets(nomeEsporte, sizeof(nomeEsporte), stdin);
+                nomeEsporte[strcspn(nomeEsporte, "\n")] = '\0';
 
-    consultaEsporte(esporte, "ginastica");
-    consultaEsporte(esporte, "iatismo");
-    consultaEsporte(esporte, "natacao");
-    printf("Total de atletas: %d\n", totalAtletas(esporte));
+                esporte = insereEsporte(esporte, nomeEsporte);
+                break;
 
-    printf("\n--- Remocoes de esporte ---\n");
-    esporte = removeEsporte(esporte, "ginastica");  
-    esporte = removeEsporte(esporte, "atletismo");   
-    esporte = removeEsporte(esporte, "voleibol");    
-    esporte = removeEsporte(esporte, "natacao");     
-    escreve(esporte);
-    printf("Total de atletas: %d\n", totalAtletas(esporte));
+            case 2:
+                printf("Nome do esporte: ");
+                fgets(nomeEsporte, sizeof(nomeEsporte), stdin);
+                nomeEsporte[strcspn(nomeEsporte, "\n")] = '\0';
 
-        printf("\n--- Remocoes de atleta ---\n");
-    esporte = insereEsporte(esporte, "natacao");
-    insereAtleta(esporte, "natacao", "joao");
-    insereAtleta(esporte, "natacao", "carla");
-    insereAtleta(esporte, "natacao", "marcos");
-    insereAtleta(esporte, "natacao", "bruno");
-    insereAtleta(esporte, "natacao", "daiane");
-    insereAtleta(esporte, "natacao", "luis");
-    insereAtleta(esporte, "natacao", "pedro");
-    percursoPrefixado(esporte, "natacao");
+                printf("Nome do atleta: ");
+                fgets(nomeAtleta, sizeof(nomeAtleta), stdin);
+                nomeAtleta[strcspn(nomeAtleta, "\n")] = '\0';
 
-    removeAtleta(esporte, "natacao", "bruno");    // caso 1: folha
-    percursoPrefixado(esporte, "natacao");
+                if(insereAtleta(esporte, nomeEsporte, nomeAtleta)){
+                    printf("Atleta cadastrado com sucesso!\n");
+                }
+                else{
+                    printf("Nao foi possivel cadastrar o atleta.\n");
+                }
+                break;
 
-    removeAtleta(esporte, "natacao", "carla");    // caso 2: um filho
-    percursoPrefixado(esporte, "natacao");
+            case 3:
+                printf("\n--- ESPORTES CADASTRADOS ---\n");
+                escreve(esporte);
+                break;
 
-    removeAtleta(esporte, "natacao", "joao");     // caso 3: dois filhos
-    percursoPrefixado(esporte, "natacao");
+            case 4:
+                printf("Nome do esporte: ");
+                fgets(nomeEsporte, sizeof(nomeEsporte), stdin);
+                nomeEsporte[strcspn(nomeEsporte, "\n")] = '\0';
 
-    removeAtleta(esporte, "natacao", "zeca");     // nao existe
-    consultaEsporte(esporte, "natacao");
+                exibeAtletasEsporte(esporte, nomeEsporte, 1);
+                break;
+
+            case 5:
+                printf("Nome do esporte: ");
+                fgets(nomeEsporte, sizeof(nomeEsporte), stdin);
+                nomeEsporte[strcspn(nomeEsporte, "\n")] = '\0';
+
+                exibeAtletasEsporte(esporte, nomeEsporte, 2);
+                break;
+
+            case 6:
+                printf("Nome do esporte: ");
+                fgets(nomeEsporte, sizeof(nomeEsporte), stdin);
+                nomeEsporte[strcspn(nomeEsporte, "\n")] = '\0';
+
+                percursoPrefixado(esporte, nomeEsporte);
+                break;
+
+            case 7:
+                printf("Nome do esporte: ");
+                fgets(nomeEsporte, sizeof(nomeEsporte), stdin);
+                nomeEsporte[strcspn(nomeEsporte, "\n")] = '\0';
+
+                consultaEsporte(esporte, nomeEsporte);
+                break;
+
+            case 8:
+                printf("Total de atletas: %d\n", totalAtletas(esporte));
+                break;
+
+            case 9:
+                printf("Nome do esporte a remover: ");
+                fgets(nomeEsporte, sizeof(nomeEsporte), stdin);
+                nomeEsporte[strcspn(nomeEsporte, "\n")] = '\0';
+
+                esporte = removeEsporte(esporte, nomeEsporte);
+                break;
+
+            case 10:
+                printf("Nome do esporte: ");
+                fgets(nomeEsporte, sizeof(nomeEsporte), stdin);
+                nomeEsporte[strcspn(nomeEsporte, "\n")] = '\0';
+
+                printf("Nome do atleta a remover: ");
+                fgets(nomeAtleta, sizeof(nomeAtleta), stdin);
+                nomeAtleta[strcspn(nomeAtleta, "\n")] = '\0';
+
+                removeAtleta(esporte, nomeEsporte, nomeAtleta);
+                break;
+
+            case 0:
+                printf("Encerrando o programa...\n");
+                break;
+
+            default:
+                printf("Opcao invalida!\n");
+        }
+
+    }while(opcao);
 
     return 0;
 }
